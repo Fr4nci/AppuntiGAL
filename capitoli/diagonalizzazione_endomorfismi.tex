@@ -600,7 +600,7 @@ avranno forma diagonale, dunque commutano. Si può mostrare che queste due condi
     Poiché $f$ è diagonalizzabile per ipotesi, $V$ è decomponibile nella somma diretta dei suoi autospazi: $V = V_{\lambda_1} \oplus \dots \oplus V_{\lambda_k}$. Unendo le basi $\mathcal{B}_{\lambda_i}$ ottenute per ogni autospazio, otteniamo una base $\mathcal{B}$ di $V$ formata da autovettori comuni a entrambi gli endomorfismi.
 \end{proof}
 
-\section{Polinomio minimo}
+\section{Polinomio minimo e applicazioni}
 
 Vogliamo, adesso, introdurre il polinomio minimo di una matrice $A$: questo polinomio è il più ``piccolo'' polinomio dove, se gli viene inserita la matrice $A$, allora questo polinomio si annulla. Si osserva, tuttavia, che preso un polinomio minimo, allora moltiplicarlo per un altro polinomio ci fa ottenere un nuovo polinomio che si annulla sulla matrice: ciò induce la struttura,
 nello spazio dei polinomi, di \emph{ideale}. Attacchiamo il problema con calma: si consideri $A \in \mathcal{M}_n(\mathbb{K})$ e la mappa $\sigma_A: \mathbb{K}[x] \to \mathcal{M}_n(A)$ che, ad ogni polinomio $p(x) \in \mathbb{K}[x]$, associa il polinomio $p$ valutato in $A$, da cui si osserva che se ci restringiamo a $\mathbb{K}_{< m}[x]$ con $m > n^2$, allora, dalla formula delle dimensioni, si vede che
@@ -679,3 +679,189 @@ del polinomio minimo spesso è non banale. Per quanto riguarda la seconda, dovre
 \subsection{Criterio di diagonalizzabilità col polinomio minimo}
 
 Abbiamo già dimostrato un verso, per fare l'altro si osserva nella dimostrazione che si crea una successione di spazi vettoriali tramite $f : V \to V$, in cui siamo interessati a calcolare le dimensioni del kernel di $f^k$ man mano che aumentiamo $k$. 
+Quello che vogliamo dimostrare è che
+\begin{lemma}
+    Sia $f_1, \ldots, f_k: V \to V$ una collezione finita di endomorfismi su $V$ spazio vettoriale sul campo $\mathbb{K}$ di dimensione finita, allora se
+    \begin{align}
+        V \stackrel{f_1}{\mapsto} V \stackrel{f_2}{\mapsto} V \stackrel{f_3}{\mapsto} \ldots \stackrel{f_k}{\mapsto} V,
+    \end{align}
+    vale che
+    \begin{align}
+        \text{dim}(V) - \sum_{j=1}^k \text{dim}(\text{Ker}(f^{j})) = \text{dim}(\text{Im}(f^k)),
+    \end{align}
+\end{lemma}
+\begin{proof}
+    Si dimostra per induzione, osservando che per $k=1$ ritroviamo semplicemente il teorema delle dimensioni di un'applicazione lineare, ovvero 
+    \begin{align}
+        \text{dim}(V) = \text{dim}(\text{Ker}(f^1)) + \text{dim}(\text{Im}(f^1)) \implies \text{dim}(V) - \text{dim}(\text{Ker}(f^1)) = \text{dim}(\text{Im}(f^1)).
+    \end{align}
+    Mostriamo che $k \implies k+1$: considerando $f^{k+1}$ usando il teorema delle dimensioni, si ha che
+    \begin{align}
+        \text{dim}(\text{Im}(f^{k})) = \text{dim}(\text{Ker}(f^{k+1})) + \text{dim}(\text{Im}(f^{k+1})),
+    \end{align}
+    e se usiamo l'ipotesi induttiva, abbiamo che
+    \begin{align}
+        \text{dim}(\text{Im}(f^{k})) = \text{dim}(V) - \sum_{j=1}^k \text{dim}(\text{Ker}(f^{j})),
+    \end{align}
+    da cui si ottiene, inserendolo nell'equazione, che
+    \begin{align}
+        \text{dim}(V) - \sum_{j=1}^{k+1} \text{dim}(\text{Ker}(f^{j})) = \text{dim}(\text{Im}(f^{k+1})).
+    \end{align}
+\end{proof}
+A questo punto, siamo pronti per mostrare l'implicazione verso sinistra del seguente teorema
+
+\begin{theorem}[criterio di diagonalizzabilità col polinomio minimo]
+    Sia $f: V \to V$ un endomorfismo, allora
+    \begin{align}
+        f \text{ diagonalizzabile } \iff \varphi_f(x) = (x - \lambda_1) \ldots (x - \lambda_k),
+    \end{align}
+    dove $\varphi_f(x)$ è il polinomio minimo di $f$ e $\lambda_i$ sono gli autovalori di $f$.
+\end{theorem}
+\begin{proof} \hspace{1cm} \\
+    $\boxed{\Rightarrow}$: già visto. \\
+    $\boxed{\Leftarrow}$: consideriamo l'applicazione lineare descritta dal polinomio minimo $\varphi_f(x)$ e consideriamo la successione di applicazioni lineari dati da
+    \begin{align}
+        V \stackrel{f - \lambda_1 \mathbb{1}}{\mapsto} V \stackrel{f - \lambda_2 \mathbb{1}}{\mapsto} V \stackrel{f - \lambda_3 \mathbb{1}}{\mapsto} \ldots \stackrel{f - \lambda_k \mathbb{1}}{\mapsto} V,        
+    \end{align} 
+    e, per il lemma appena mostrato, si ha che
+    \begin{align}
+        \text{dim}(V) - \sum_{j=1}^k \text{dim}(\text{Ker}(f - \lambda_j \mathbb{1})) = \text{dim}(\text{Im}(\varphi_f(f))) = 0,
+    \end{align}
+    in quanto $\varphi_f(f) = 0$ per definizione di polinomio minimo. Ma allora si deve avere che
+    \begin{align}
+        \text{dim}(V) = \sum_{j=1}^k \text{dim}(\text{Ker}(f - \lambda_j \mathbb{1})),
+    \end{align}
+    ma ciò significa che la somma degli autospazi relativi agli autovalori $\lambda_j$ è diretta e coincide con tutto lo spazio $V$, dunque $f$ è diagonalizzabile.
+\end{proof}
+
+\subsection{Il teorema di Hamilton-Cayley}
+
+In questa sezione, ci occuperemo di rispondere alla seconda domanda che ci eravamo posti: se il polinomio minimo di un endomorfismo $f$ è tale che $\varphi_f(A) = 0$ per la matrice associata ad $f$ in una base $\mathcal{B}$, allora il polinomio caratteristico è nullo, ma ci chiediamo se questo possa valere per qualunque endomorfismo: infatti, se $f$ non è diagonalizzabile, allora il polinomio minimo non è prodotto di termini lineari, dunque non possiamo usare il teorema appena dimostrato. Ci verrebbe, quindi, da pensare che non valga per ogni endomorfismo, quindi anche quelli non diagonalizzabili, tuttavia
+si può pensare, per esempio, al fatto che le rotazioni, sebbene non siano diagonalizzabili nel campo dei numeri reali, lo sono nel campo dei numeri complessi: se prendiamo una generica rotazione in $\mathbb{R}^2$, si ha che la matrice associata a tale rotazione è della forma
+\begin{align}
+    R(\theta) = \begin{pmatrix}
+        \cos{\theta} & -\sin{\theta} \\
+        \sin{\theta} & \cos{\theta}
+    \end{pmatrix},
+\end{align}
+e il polinomio caratteristico è dato da
+\begin{align}
+    p_{R(\theta)}(x) &= \det{(R(\theta) - x \mathbb{1})} = \det{\begin{pmatrix}
+        \cos{\theta} - x & -\sin{\theta} \\
+        \sin{\theta} & \cos{\theta} - x
+    \end{pmatrix}} = (\cos{\theta} - x)^2 + \sin^2{\theta} = \\
+    &= x^2 - 2 \cos{\theta} x + 1,
+\end{align}
+che ha radici complesse $\lambda_\pm = \cos{\theta} \pm i \sin{\theta} = e^{\pm i \theta}$, dunque il polinomio caratteristico è prodotto di fattori lineari nel campo dei numeri complessi, da cui segue che il polinomio minimo è pari al polinomio caratteristico, quindi $p_{R(\theta)}(R(\theta)) = \varphi_{R(\theta)}(R(\theta)) = \mathbb{0}$. Questo, quindi, ci porta a pensare che forse il fatto che il polinomio caratteristico associato ad una certa applicazione lineare si annulli se valutata sulla matrice associata all'endomorfismo possa valere in generale, indipendentemente dal fatto che l'endomorfismo sia diagonalizzabile: questo è esattamente il contenuto del teorema di Hamilton-Cayley, che enunciamo e dimostriamo di seguito.
+
+\begin{theorem}[di Hamilton-Cayley] \label{thm:hamilton-cayley}
+    Sia $V$ uno spazio vettoriale di dimensione finita sul campo $\mathbb{K}$, sia $f: V \to V$ un endomorfismo e sia $p_f(x)$ il polinomio caratteristico di $f(x)$, allora
+    \begin{align}
+        p_f(f) = \mathbf{0}.
+    \end{align}
+\end{theorem}
+Per fare questa dimostrazione, ci avvaliamo del teorema di triangolarizzazione, che mostreremo di seguito: il contenuto di tale teorema è abbastanza chiaro, ovvero che sotto date condizioni sufficientemente generali, un endomorfismo può essere rappresentato da una matrice triangolare superiore. In particolare, il teorema di triangolarizzazione vale per endomorfismi su spazi vettoriali di dimensione finita sul campo dei numeri complessi, o più in generale su campi algebricamente chiusi. L'ipotesi fondamentale di questo teorema, infatti, è che tutte le radici del polinomio caratteristico devono appartenere al campo $\mathbb{K}$ e questo, in generale, può essere garantito solo in campi algebricamente chiusi.
+\begin{theorem}[di triangolarizzazione]
+    Sia $A \in \mathcal{M}_n(\mathbb{K})$ una matrice quadrata, allora se il polinomio caratteristico di $A$ ha tutte le radici in $\mathbb{K}$, allora $\exists P \in \text{GL}_n(\mathbb{K})$ tale che
+    \begin{align}
+        P^{-1} A P = T,
+    \end{align}
+\end{theorem}
+\begin{proof}
+    Si fa per induzione su $n$: per $n=1$ è banale, supponiamo che valga per $n-1$ e consideriamo $A \in \mathcal{M}_n(\mathbb{K})$. Per ipotesi, il polinomio caratteristico di $A$ ha tutte le radici in $\mathbb{K}$, dunque esiste un autovalore $\lambda_1 \in \mathbb{K}$ e un autovettore $\underline{v_1} \in \mathbb{K}^n$ tale che
+    \begin{align}
+        A \underline{v_1} = \lambda_1 \underline{v_1},
+    \end{align}     
+    dunque prendendo il vettore $\underline{v}_1$ e completando a base di $V$ che chiamiamo $\mathcal{B}$, abbiamo che la matrice associata ad $A$ in tale base è data da
+    \begin{align}
+        A = \begin{pmatrix}
+            \lambda_1 & * & * & \ldots & * \\
+            0 & & & & \\
+            0 & & A' & & \\
+            \vdots & & & & \\
+            0 & & & &
+        \end{pmatrix},
+    \end{align}
+    dove $A' \in \mathcal{M}_{n-1}(\mathbb{K})$: usando l'ipotesi induttiva sappiamo che esiste una matrice $P' \in \text{GL}_{n-1}(\mathbb{K})$ tale che
+    \begin{align}
+        P'^{-1} A' P' = T',
+    \end{align} 
+    dunque costruendo la matrice
+    \begin{align}
+        P = \begin{pmatrix}
+            1 & 0 & 0 & \ldots & 0 \\
+            0 & & & & \\
+            0 & & P' & & \\
+            \vdots & & & & \\
+            0 & & & &
+        \end{pmatrix},
+    \end{align}
+    da cui si ottiene che
+    \begin{align}
+        P^{-1} A P = \begin{pmatrix}
+            1 & 0 & 0 & \ldots & 0 \\
+            0 & & & & \\
+            0 & & P'^{-1} A' P' & & \\
+            \vdots & & & & \\
+            0 & & & &
+        \end{pmatrix} = \begin{pmatrix}
+            \lambda_1 & * & * & \ldots & * \\
+            0 & & & & \\
+            0 & & T' & & \\
+            \vdots & & & &
+        \end{pmatrix},
+    \end{align}
+    concludendo così la dimostrazione del teorema.
+\end{proof}
+\begin{remark}
+    In termini di endomorfismi, il teorema di triangolarizzazione può essere enunciato come segue: sia $f: V \to V$ un endomorfismo su uno spazio vettoriale di dimensione finita sul campo $\mathbb{K}$, allora se il polinomio caratteristico di $f$ ha tutte le radici in $\mathbb{K}$, allora esiste una base $\mathcal{B}$ di $V$ tale che la matrice associata a $f$ in tale base è triangolare superiore.
+\end{remark}
+\begin{definition}[base a bandiera]
+    Una base che triangolarizza superiormente una base di uno spazio vettoriale $V$ si dice \emph{base a bandiera}.
+\end{definition}
+\begin{proof}[Dimostrazione del teorema \ref{thm:hamilton_cayley}]
+    Poniamoci, per comodità in $\mathbb{K} = \mathbb{C}$, allora si ha che, per il teorema di triangolarizzazione, esiste una base $\mathcal{B}$ tale che la matrice associata a $f$ in tale base è triangolare superiore, dunque
+    \begin{align}
+        A = \begin{pmatrix}
+            \lambda_1 & * & * & \ldots & * \\
+            0 & \lambda_2 & * & \ldots & * \\
+            0 & 0 & \lambda_3 & \ldots & * \\
+            \vdots & \vdots & \vdots & \ddots & * \\
+            0 & 0 & 0 & \ldots & \lambda_n
+        \end{pmatrix}.
+    \end{align}
+    Ora, studiamo l'applicazione descritta dal polinomio caratteristico $p_f(x)$, ovvero
+    \begin{align}
+        p_f(A) &= \det{(A - x \mathbb{1})} = \det{\begin{pmatrix}
+            \lambda_1 - x & * &
+    \ldots & * \\
+            0 & \lambda_2 - x & * & \ldots & * \\
+            0 & 0 & \lambda_3 - x & \ldots & * \\
+            \vdots & \vdots & \vdots & \ddots & * \\
+            0 & 0 & 0 & \ldots & \lambda_n - x
+        \end{pmatrix}} = \\
+        &= (\lambda_1 - x) (\lambda_2 - x) (\lambda_3 - x) \ldots (\lambda_n - x),
+    \end{align}
+    e si vede che se noi applichiamo un generico vettore $\underline{v} \in V$ a $p_f(A)$, allora si ottiene che
+    \begin{align}
+        p_f(A) \underline{v} = \begin{pmatrix}
+            (\lambda_1 - x) (\lambda_2 - x) (\lambda_3 - x) \ldots (\lambda_n - x) & * & * & \ldots
+            & * \\
+            0 & (\lambda_1 - x) (\lambda_2 - x) (\lambda_3 - x) \ldots (\lambda_n - x) & * & \ldots & * \\
+            0 & 0 & (\lambda_1 - x) (\lambda_2 - x) (\lambda_3 - x) \ldots (\lambda_n - x) & \ldots & * \\
+            \vdots & \vdots & \vdots & \ddots & * \\
+            0 & 0 & 0 & \ldots & (\lambda_1 - x) (\lambda_2 - x) (\lambda_n - x)
+        \end{pmatrix} \begin{pmatrix}
+            v_1 \\
+            v_2 \\
+            \vdots \\
+            v_n
+        \end{pmatrix} = \begin{pmatrix}
+            0 \\
+            0 \\
+            \vdots \\
+            0
+        \end{pmatrix},
+    \end{align}
+    in quanto il polinomio caratteristico è prodotto di fattori lineari $(\lambda_i - x)$, dunque $p_f(A) = 0$, concludendo così la dimostrazione del teorema.  
+\end{proof}
